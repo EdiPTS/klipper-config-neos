@@ -135,7 +135,7 @@ ACE_ENABLE_ENDLESS_SPOOL
 
 **Print without the ACE:** turn off the `ACE_Pro` switch in Mainsail and feed the filament by hand. The normal load dialog, runout and `M600` then work as on the other printers, and `PRINT_START` does not need `TOOL`.
 
-HelixScreen supports this driver itself, so its filament page can also change spools.
+HelixScreen supports this driver itself, so its filament page can also change spools. The brand and material you set for a slot there also choose the preset of that slot, see [filament-presets.md](filament-presets.md#helixscreen).
 
 ## First test
 

@@ -49,6 +49,28 @@ These are the pressure advance values from the old `filament/` folder (`SET_FILA
 
 If your slicer calls `SET_FILAMENT_PROFILE`, remove that line from its G-code. The macro no longer exists.
 
+## HelixScreen
+
+The filament you choose in HelixScreen also selects your filament preset. Klipper reads the choice from Moonraker every 3 seconds, so allow up to 10 seconds. After updating this repository, restart the Klipper service once with `sudo systemctl restart klipper`, because `FIRMWARE_RESTART` does not load a new `filament_presets.py`.
+
+| In HelixScreen | What happens to the preset |
+|---|---|
+| Set brand and material of the external spool (tap the spool on the Filament panel) | The preset of that brand and type is used from now on |
+| Set brand and material of an ACE slot | The preset is linked to that slot, as with `ACE_SLOT_PRESET` |
+| Finish **Pressure Advance Tuning** | The result is saved in the preset of the filament that is loaded, or was printed last |
+| Save a pressure advance on a lane | The result is saved in the preset of that lane |
+| Clear the spool | The preset is no longer used |
+
+- **Names:** the brand must be the same, capitals do not matter. The type is compared with the product name first (`PLA+`), then with the material (`PLA`). Your preset `eSun PLA+` therefore matches the product "PLA+" of eSUN.
+- **No preset with that name:** no preset is used, so the pressure advance comes from `printer.cfg` or the slicer, and the console says so. After you calibrate in HelixScreen, the preset is created and selected.
+- **The last choice counts.** A filament chosen in `LOAD_FILAMENT` or Mainsail stays until you change the spool in HelixScreen. HelixScreen does not show that choice, because nothing is written to its data.
+- With an ACE Pro, only the slots are read. While the `ACE_Pro` switch is off, choose the filament in `LOAD_FILAMENT`.
+- A spool without a brand uses the preset of the brand "Generic".
+- `LOAD_FILAMENT` shows the filament from HelixScreen as the first button.
+- A calibration from before this was installed is not used, because it may belong to another filament.
+
+If nothing happens, look in `klippy.log` for "unable to read HelixScreen data". Moonraker must run on the same computer with `127.0.0.1` in its `trusted_clients`. Another address goes in `moonraker_url`, and `helixscreen_sync: False` turns this off. Both belong in `[filament_presets]`.
+
 ## Load, unload and change
 
 - `LOAD_FILAMENT` asks for the brand and type, heats, feeds, purges and parks the filament in the cooling tube.
