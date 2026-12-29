@@ -1,6 +1,6 @@
 # Filament presets and filament change
 
-A preset is a brand, a type and a pressure advance value. The preset you choose when loading filament is used in every print until you change the filament. It overrides the values from the slicer, `SET_FILAMENT_PROFILE` and `M572`.
+A preset is a brand, a type and a pressure advance value. The preset you choose when loading filament is used in every print until you change the filament. It overrides the values from the slicer and `M572`.
 
 ## Install on the printer
 
@@ -21,6 +21,8 @@ A preset is a brand, a type and a pressure advance value. The preset you choose 
 
 4. In HelixScreen, open **Settings > Printing > Macro Buttons** and choose `LOAD_FILAMENT` and `UNLOAD_FILAMENT` yourself instead of Auto.
 
+The DaVinci example does not use presets, because the macros expect one runout sensor named `filament_sensor` and the DaVinci has two.
+
 Do step 2 before step 3, because Klipper stops with an error if the module is missing. Without the line in step 3, a printer keeps the old `LOAD_FILAMENT` and `UNLOAD_FILAMENT`.
 
 Presets are saved in `~/printer_data/config/filament_presets.json`, outside this repository.
@@ -33,6 +35,19 @@ FILAMENT_PRESET_SAVE BRAND="eSun" TYPE="PLA+" ADVANCE=0.04 TEMP=215
 ```
 
 `TEMP` is the loading temperature. Without it, the temperature follows the filament type (`type_temps` in `macros/filament-presets.cfg`). Other commands: `FILAMENT_PRESET_LIST`, `FILAMENT_PRESET_DELETE`, `FILAMENT_PRESET_SELECT`, `FILAMENT_PRESET_CLEAR`.
+
+### Starting values
+
+These are the pressure advance values from the old `filament/` folder (`SET_FILAMENT_PROFILE`). Use them for your first presets, then tune each filament.
+
+| Hotend | PLA | PETG | ABS | PC | CFPC |
+|---|---|---|---|---|---|
+| SP5 Diamond, TZ | 0.04 | 0.054 | 0.038 | 0 | 0 |
+| Stealthburner, TZ | 0.022 | 0.042 | 0.028 | 0 | 0 |
+| MK3S and Neos i3, E3D | 0.05 | 0.08 | 0.04 | 0.067 | 0.05 |
+| Ender 5 Plus, Manta Volcano | 0 | 0.11 | 0 | 0 | 0 |
+
+If your slicer calls `SET_FILAMENT_PROFILE`, remove that line from its G-code. The macro no longer exists.
 
 ## Load, unload and change
 
